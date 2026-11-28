@@ -153,6 +153,14 @@ dialog.menu-dialog[open] {
 }
 dialog.menu-dialog::backdrop { background: transparent; }
 
+/* Long legal titles such as Geschäftsbedingungen stay inside the mobile measure. */
+.legal-page h1 {
+  font-size: min(2.65rem, calc((100vw - 3rem) / 8.82));
+}
+@media (min-width: 768px) {
+  .legal-page h1 { font-size: 3.75rem; }
+}
+
 .prose-legal h2 {
   margin-top: 2.75rem;
   font-family: var(--font-serif);
@@ -162,6 +170,14 @@ dialog.menu-dialog::backdrop { background: transparent; }
 }
 .prose-legal p { margin-top: 0.85rem; line-height: 1.7; }
 .prose-legal a { text-decoration: underline; text-underline-offset: 3px; }
+.prose-legal ul {
+  margin-top: 0.85rem;
+  padding-left: 1.15rem;
+  list-style: disc;
+}
+.prose-legal li { margin-top: 0.4rem; line-height: 1.7; }
+.prose-legal li:first-child { margin-top: 0; }
+.prose-legal code { font-size: 0.86em; }
 
 .skeleton { background: #e7e1d8; }
 @media (prefers-reduced-motion: no-preference) {

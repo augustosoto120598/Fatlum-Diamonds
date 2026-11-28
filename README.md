@@ -15,7 +15,7 @@ Sister sites: [Fatlum Gold](https://honeydew-seahorse-267054.hostingersite.com) 
 - `/[locale]/anfrage` request list and form
 - `/[locale]/wissen` and topics `4c`, `formen`, `zertifikate`, `herkunft`, `fluoreszenz`, `kaufberatung`
 - `/[locale]/faq`, `/ueber-uns`, `/kontakt`
-- `/[locale]/impressum`, `/datenschutz`, `/agb` (placeholders where the legal entity is still unknown)
+- `/[locale]/impressum`, `/datenschutz`, `/agb`
 
 ## Data
 
