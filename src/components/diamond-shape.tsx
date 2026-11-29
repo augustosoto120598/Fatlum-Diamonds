@@ -13,15 +13,6 @@ const PATHS: Record<Shape, string> = {
   heart: "M100 172 C26 118 28 68 62 50 C82 40 96 54 100 72 C104 54 118 40 138 50 C172 68 174 118 100 172 Z",
 };
 
-export function Mark({ className = "h-7 w-7" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <path d="M16 3.5 27 12.2 16 28.5 5 12.2 Z" fill="none" stroke="currentColor" strokeWidth="1.15" />
-      <path d="M5 12.2h22M11.2 12.2 16 28.5 20.8 12.2M16 3.5 11.2 12.2M16 3.5 20.8 12.2" fill="none" stroke="currentColor" strokeWidth="0.75" />
-    </svg>
-  );
-}
-
 export function DiamondShape({
   shape,
   title,

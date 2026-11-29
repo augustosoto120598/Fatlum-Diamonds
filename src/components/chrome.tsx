@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useId, useRef, useState } from "react";
-import { Mark } from "./diamond-shape";
+import { BrandEmblem, BrandLockup } from "./brand";
 import { CompareBar } from "./compare-view";
 import { useCart } from "./providers";
 import { dict, type Locale } from "@/lib/i18n";
@@ -101,12 +101,8 @@ export function Header({ l }: { l: Locale }) {
         </div>
       </div>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-3 md:px-8">
-        <Link href={`/${l}`} className="flex min-w-0 items-center gap-2.5 text-ink">
-          <Mark className="h-7 w-7 shrink-0" />
-          <span className="flex min-w-0 flex-col">
-            <span className="font-serif text-[1.65rem] leading-none tracking-[0.04em]">Fatlum</span>
-            <span className="mt-1 text-[10px] uppercase tracking-[0.28em] text-muted">Diamonds</span>
-          </span>
+        <Link href={`/${l}`} className="min-w-0 text-ink">
+          <BrandLockup />
         </Link>
         <nav className="hidden items-center gap-6 text-sm lg:flex" aria-label={t.diamonds}>
           {links.map(([hrefLink, label]) => {
@@ -155,7 +151,7 @@ export function Header({ l }: { l: Locale }) {
       >
         <div className="flex h-full flex-col">
           <div className="flex h-16 items-center justify-between border-b border-line px-3">
-            <p id={titleId} className="font-serif text-2xl tracking-wide">Fatlum</p>
+            <p id={titleId} className="font-serif text-xl tracking-[0.22em]">FATLUM</p>
             <button ref={closeRef} type="button" className="grid size-11 place-items-center" onClick={() => setOpen(false)}>
               <CloseIcon />
               <span className="sr-only">{t.nav.close}</span>
@@ -203,10 +199,10 @@ export function Footer({ l }: { l: Locale }) {
     <footer className="border-t border-line bg-paper">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:px-8 lg:grid-cols-4">
         <div>
-          <p className="flex items-center gap-2.5">
-            <Mark />
-            <span className="font-serif text-3xl leading-none">Fatlum</span>
-          </p>
+          <div className="flex items-center gap-3">
+            <BrandEmblem className="h-9 w-9 shrink-0" />
+            <span className="font-serif text-xl tracking-[0.22em]">FATLUM</span>
+          </div>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">{t.noPrices}</p>
         </div>
         <div>

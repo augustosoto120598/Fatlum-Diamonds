@@ -1,4 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Fatlum">
-  <path d="M32 6 L54 24 L32 58 L10 24 Z" fill="none" stroke="#1c1b19" stroke-width="1.5"/>
-  <path d="M10 24 H54 M22 24 L32 58 L42 24 M32 6 L22 24 M32 6 L42 24" fill="none" stroke="#1c1b19" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-label="Fatlum Diamonds">
+  <defs>
+    <linearGradient id="fatlum-diamond-gold" x1="8" y1="6" x2="28" y2="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e4d3b0"/>
+      <stop offset="48%" stop-color="#c6a56a"/>
+      <stop offset="100%" stop-color="#8a7049"/>
+    </linearGradient>
+  </defs>
+  <circle cx="18" cy="18" r="16.25" fill="none" stroke="url(#fatlum-diamond-gold)" stroke-width="0.7"/>
+  <path d="M18 10.2 24.8 16.2 18 25.8 11.2 16.2Z" fill="none" stroke="#e4d3b0" stroke-width="0.55"/>
+  <path d="M11.2 16.2h13.6" fill="none" stroke="#c6a56a" stroke-width="0.45"/>
+  <path d="M18 10.2 14.4 16.2 18 25.8 21.6 16.2Z" fill="#c6a56a" fill-opacity="0.92"/>
+  <path d="M18 10.2 14.4 16.2 11.2 16.2Z" fill="#e4d3b0" fill-opacity="0.55"/>
+  <path d="M18 10.2 21.6 16.2 24.8 16.2Z" fill="#8a7049" fill-opacity="0.35"/>
+  <path d="M14.4 16.2 18 25.8 21.6 16.2Z" fill="#8a7049" fill-opacity="0.2"/>
 </svg>
