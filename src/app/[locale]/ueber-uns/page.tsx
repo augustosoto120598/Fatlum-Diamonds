@@ -6,7 +6,7 @@ import { realPhotos } from "@/lib/images";
 import { aboutParagraphs } from "@/lib/content";
 import { dict, isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
-import { ADDRESS, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, FAMILY } from "@/lib/site";
+import { ADDRESS, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, FAMILY, LEGAL_NAME } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -40,7 +40,7 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </div>
         <address className="mt-12 max-w-xl border-t border-line pt-8 text-sm not-italic leading-relaxed">
           <h2 className="font-serif text-3xl font-normal">{t.contact.visit}</h2>
-          <p className="mt-4">Fatlum<br />{ADDRESS.street}<br />{ADDRESS.postal} {ADDRESS.city}<br />{locale === "de" ? ADDRESS.countryDe : ADDRESS.countryEn}</p>
+          <p className="mt-4">{LEGAL_NAME}<br />{ADDRESS.street}<br />{ADDRESS.postal} {ADDRESS.city}<br />{locale === "de" ? ADDRESS.countryDe : ADDRESS.countryEn}</p>
           <p className="mt-4"><a className="underline underline-offset-4" href={CONTACT_PHONE_HREF}>{CONTACT_PHONE}</a></p>
           <p><a className="underline underline-offset-4" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
           <p className="mt-4 text-muted">{t.contact.hours}</p>

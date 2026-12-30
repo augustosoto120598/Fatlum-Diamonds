@@ -1,4 +1,7 @@
 export const SITE_NAME = "Fatlum Diamonds";
+/** Registered legal entity (Impressum, footer, JSON-LD parent org, email sign-off). */
+export const LEGAL_NAME = "FATLUM Diamond & Gold GmbH";
+export const LEGAL_FORM = "GmbH";
 export const CONTACT_EMAIL = "info@fatlum.diamonds";
 export const CONTACT_PHONE = "+49 89 20 500 85858";
 export const CONTACT_PHONE_HREF = "tel:+49892050085858";

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Legal } from "@/components/legal";
 import { isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
+import { LEGAL_NAME } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -25,7 +26,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
       <Legal title="Privacy policy">
         <h2>1. Controller</h2>
         <p>The controller for the processing of personal data on this website (Fatlum Diamonds) is:</p>
-        <p>Fatlum<br />Munich<br />Germany<br />Email: <a href="mailto:info@fatlum.diamonds">info@fatlum.diamonds</a></p>
+        <p>{LEGAL_NAME}<br />Munich<br />Germany<br />Email: <a href="mailto:info@fatlum.diamonds">info@fatlum.diamonds</a></p>
         <h2>2. Overview</h2>
         <p>This website provides information about loose diamonds and accepts non-binding enquiries, including an enquiry labelled as a reservation. There is no online purchase, no payment, and no selling prices are shown. Comparing selected stones and sending a reservation request are also non-binding and do not form a contract.</p>
         <h2>3. Enquiries and contact form</h2>
@@ -38,7 +39,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
         <p>A hidden field is used only to deter automated messages and is not used for correspondence.</p>
         <p>The legal bases are Article 6(1)(b) GDPR (steps prior to entering into a contract, at your request) and Article 6(1)(a) GDPR (consent given by ticking the relevant box). You may withdraw consent at any time with effect for the future by writing to us.</p>
         <p>We store the details so that we can reply and prepare an individual offer. Where configured, the data is stored with Supabase in the tables <code>diamond_requests</code> and <code>diamond_request_items</code>. The catalogue may be loaded from the <code>diamond_stones</code> table on the server; that does not require any of your personal data. If Supabase is not available or contains no active stones, a built-in fallback catalogue is loaded. Stones marked as examples are sample data.</p>
-        <p>If the email service Resend is configured, Fatlum receives a notification at info@fatlum.diamonds, and you receive a confirmation at the address you provided. If Resend is not configured, the enquiry is stored only, provided the database is available.</p>
+        <p>If the email service Resend is configured, {LEGAL_NAME} receives a notification at info@fatlum.diamonds, and you receive a confirmation at the address you provided. If Resend is not configured, the enquiry is stored only, provided the database is available.</p>
         <p>The data is kept for as long as it is needed to handle the enquiry. If a contract is later concluded, statutory retention duties may require a longer period.</p>
         <h2>4. Cookies and local storage</h2>
         <p>This website uses no tracking, analytics or advertising cookies, and it does not set cookies that would be required to operate the site. The language (German or English) comes from the path in the address, not from a cookie.</p>
@@ -51,7 +52,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
         <h2>5. Hosting</h2>
         <p>The site is hosted by Hostinger. When you visit, server log files may record, among other things, your IP address, the time, the address requested and the browser type. This is done for secure operation and to detect misuse (Article 6(1)(f) GDPR). The data is kept only for as long as those purposes require.</p>
         <h2>6. Sending email</h2>
-        <p>Notifications and confirmations are sent, where configured, through Resend. Processing for the Fatlum account is set up in the European Union (region eu-west-1). The recipients are Fatlum (info@fatlum.diamonds) and, for a confirmation, the person who submitted the form.</p>
+        <p>Notifications and confirmations are sent, where configured, through Resend. Processing for the {LEGAL_NAME} account is set up in the European Union (region eu-west-1). The recipients are {LEGAL_NAME} (info@fatlum.diamonds) and, for a confirmation, the person who submitted the form.</p>
         <h2>7. Email mailbox</h2>
         <p>The mailbox for info@fatlum.diamonds is hosted at IONOS. Replies to enquiries may be handled there.</p>
         <h2>8. Fonts</h2>
@@ -71,7 +72,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
     <Legal title="Datenschutzerklärung">
       <h2>1. Verantwortlicher</h2>
       <p>Verantwortlich für die Datenverarbeitung auf dieser Website (Fatlum Diamonds) ist:</p>
-      <p>Fatlum<br />München<br />Deutschland<br />E-Mail: <a href="mailto:info@fatlum.diamonds">info@fatlum.diamonds</a></p>
+      <p>{LEGAL_NAME}<br />München<br />Deutschland<br />E-Mail: <a href="mailto:info@fatlum.diamonds">info@fatlum.diamonds</a></p>
       <h2>2. Überblick</h2>
       <p>Diese Website informiert über lose Diamanten und nimmt unverbindliche Anfragen entgegen, einschließlich einer als Reservierung bezeichneten Anfrage. Es gibt keinen Online-Kauf, keine Zahlung und keine dargestellten Verkaufspreise. Ein Vergleich ausgewählter Steine und eine Reservierungsanfrage sind ebenfalls unverbindlich und begründen keinen Vertrag.</p>
       <h2>3. Anfragen und Kontaktformular</h2>
@@ -84,7 +85,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
       <p>Ein verstecktes Feld dient ausschließlich dem Schutz vor automatisierten Nachrichten und wird nicht zur Kommunikation verwendet.</p>
       <p>Rechtsgrundlagen sind Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Schritte auf Ihre Anfrage) und Art. 6 Abs. 1 lit. a DSGVO (Einwilligung, die Sie über das entsprechende Kästchen erteilen). Die Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen, indem Sie uns schreiben.</p>
       <p>Die Angaben werden gespeichert, damit wir Ihnen antworten und ein individuelles Angebot erstellen können. Die Speicherung erfolgt, sofern eingerichtet, bei Supabase in den Tabellen <code>diamond_requests</code> und <code>diamond_request_items</code>. Der Katalog kann serverseitig aus der Tabelle <code>diamond_stones</code> geladen werden; dafür werden keine personenbezogenen Daten von Ihnen benötigt. Ist Supabase nicht erreichbar oder enthält sie keine aktiven Steine, wird ein hinterlegter Ersatzkatalog geladen. Steine, die als Beispiel gekennzeichnet sind, sind Musterdaten.</p>
-      <p>Ist der E-Mail-Dienst Resend eingerichtet, erhält Fatlum eine Benachrichtigung an info@fatlum.diamonds, und Sie erhalten eine Bestätigung an die angegebene Adresse. Ist Resend nicht eingerichtet, wird die Anfrage nur gespeichert, sofern die Datenbank erreichbar ist.</p>
+      <p>Ist der E-Mail-Dienst Resend eingerichtet, erhält {LEGAL_NAME} eine Benachrichtigung an info@fatlum.diamonds, und Sie erhalten eine Bestätigung an die angegebene Adresse. Ist Resend nicht eingerichtet, wird die Anfrage nur gespeichert, sofern die Datenbank erreichbar ist.</p>
       <p>Die Daten werden so lange aufbewahrt, wie es zur Bearbeitung der Anfrage erforderlich ist. Kommt später ein Vertrag zustande, können gesetzliche Aufbewahrungspflichten eine längere Speicherung verlangen.</p>
       <h2>4. Cookies und lokale Speicherung</h2>
       <p>Diese Website verwendet keine Tracking-, Analyse- oder Werbe-Cookies und setzt keine Cookies, die für den Betrieb der Seite erforderlich wären. Die Sprache (Deutsch oder Englisch) ergibt sich aus dem Pfad der Adresse, nicht aus einem Cookie.</p>
@@ -97,7 +98,7 @@ export default async function PrivacyPage({ params }: { params: Promise<{ locale
       <h2>5. Hosting</h2>
       <p>Die Website wird bei Hostinger betrieben. Beim Aufruf können in Server-Logdateien unter anderem IP-Adresse, Zeitpunkt, aufgerufene Adresse und Browsertyp festgehalten werden. Das dient dem sicheren Betrieb und der Missbrauchserkennung (Art. 6 Abs. 1 lit. f DSGVO). Die Angaben werden nur so lange aufbewahrt, wie es für diese Zwecke erforderlich ist.</p>
       <h2>6. E-Mail-Versand</h2>
-      <p>Benachrichtigungen und Bestätigungen werden, sofern eingerichtet, über Resend versendet. Die Verarbeitung für das Fatlum-Konto ist in der Europäischen Union eingerichtet (Region eu-west-1). Empfänger sind Fatlum (info@fatlum.diamonds) und, bei einer Bestätigung, die Person, die das Formular abgeschickt hat.</p>
+      <p>Benachrichtigungen und Bestätigungen werden, sofern eingerichtet, über Resend versendet. Die Verarbeitung für das Konto von {LEGAL_NAME} ist in der Europäischen Union eingerichtet (Region eu-west-1). Empfänger sind {LEGAL_NAME} (info@fatlum.diamonds) und, bei einer Bestätigung, die Person, die das Formular abgeschickt hat.</p>
       <h2>7. E-Mail-Postfach</h2>
       <p>Das Postfach von info@fatlum.diamonds wird bei IONOS betrieben. Antworten auf Anfragen können dort weiterbearbeitet werden.</p>
       <h2>8. Schriften</h2>
