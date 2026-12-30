@@ -62,6 +62,11 @@ const de = {
     jewelryNote: "Ringe und der Konfigurator.",
   },
   closing: { eyebrow: "München", title: "Ein Gespräch genügt." },
+  photos: {
+    shapesBand: "Zwei runde Brillanten auf Holz",
+    originStones: "Rohdiamant und geschliffene Steine",
+    tweezersEmerald: "Smaragdschliff in einer Pinzette",
+  },
   footer: {
     contact: "Kontakt",
     legal: "Rechtliches",
@@ -305,6 +310,11 @@ const en: Dict = {
     jewelryNote: "Rings, and the configurator.",
   },
   closing: { eyebrow: "Munich", title: "A conversation is enough." },
+  photos: {
+    shapesBand: "Two round brilliants on wood",
+    originStones: "Rough and polished diamonds",
+    tweezersEmerald: "Emerald-cut diamond in tweezers",
+  },
   footer: {
     contact: "Contact",
     legal: "Legal",

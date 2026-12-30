@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { StudioPhoto } from "@/components/media";
 import { Container, Main, PageHeader } from "@/components/frame";
-import { studio } from "@/lib/images";
+import { realPhotos } from "@/lib/images";
 import { aboutParagraphs } from "@/lib/content";
 import { dict, isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
@@ -28,12 +28,13 @@ export default async function AboutPage({ params }: { params: Promise<{ locale: 
         </div>
         <div className="border border-line bg-white">
           <StudioPhoto
-            src={studio.tweezers.src}
-            width={studio.tweezers.width}
-            height={studio.tweezers.height}
+            src={realPhotos.tweezersEmerald.src}
+            width={realPhotos.tweezersEmerald.width}
+            height={realPhotos.tweezersEmerald.height}
             sizes="(min-width: 1024px) 280px, 92vw"
-            alt={locale === "de" ? "Diamant in einer Pinzette" : "Diamond held in tweezers"}
-            className="h-auto w-full"
+            alt={t.photos.tweezersEmerald}
+            eager
+            className="mx-auto h-auto w-full max-w-[300px] md:mx-0"
           />
         </div>
         </div>

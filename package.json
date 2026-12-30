@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "lint": "tsc --noEmit",
     "start": "next start -p ${PORT:-3000}",
     "generate-stones": "node scripts/generate-stones.mjs"
   },
