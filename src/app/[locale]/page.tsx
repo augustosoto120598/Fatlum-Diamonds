@@ -2,8 +2,9 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { DiamondMedia } from "@/components/media";
-import { studio } from "@/lib/images";
+import { HomeHero } from "@/components/home-hero";
+import { DiamondMedia, StudioPhoto } from "@/components/media";
+import { realPhotos, studio } from "@/lib/images";
 import { Container, JsonLd, Main } from "@/components/frame";
 import { topicCards } from "@/lib/content";
 import { formatCarat } from "@/lib/format";
@@ -59,31 +60,22 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           parentOrganization: { "@type": "Organization", name: "Fatlum" },
         }}
       />
-      <section className="bg-white">
-        <div className="relative aspect-[4/3] overflow-hidden md:aspect-auto md:min-h-[76vh]">
-          <Image
-            src={studio.heroBrilliant.src}
-            alt={l === "de" ? "Runder Brillant" : "Round brilliant"}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center scale-125 md:scale-110"
-          />
-        </div>
-      </section>
-      <Container className="py-14 md:py-24">
-        <p className="text-[11px] uppercase tracking-[0.28em] text-muted">{t.hero.eyebrow}</p>
-        <h1 className="mt-5 max-w-4xl font-serif text-[3.25rem] font-normal leading-[0.92] md:text-8xl">{t.hero.title}</h1>
-        <p className="mt-6 max-w-md text-lg leading-relaxed text-muted">{t.hero.lede}</p>
-        <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-          <Link href={`/${l}/diamanten`} className="btn btn-solid">{t.hero.cta}</Link>
-          <Link href={`/${l}/wissen/4c`} className="btn btn-line">{t.hero.secondary}</Link>
-        </div>
-      </Container>
+      <HomeHero locale={l} copy={t.hero} />
 
       <section aria-labelledby="trust-title" className="border-y border-line">
         <h2 id="trust-title" className="sr-only">{t.trustTitle}</h2>
         <Container>
+          <div className="flex justify-center border-b border-line pb-8 pt-2 md:pb-10">
+            <StudioPhoto
+              src={realPhotos.threeStonesRoughCut.src}
+              width={realPhotos.threeStonesRoughCut.width}
+              height={realPhotos.threeStonesRoughCut.height}
+              alt={t.photos.originStones}
+              sizes="(min-width: 768px) 420px, 92vw"
+              eager
+              className="h-auto w-full max-w-[420px]"
+            />
+          </div>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-4">
             {t.trust.map(([title, body], index) => (
               <li key={title} className="border-line py-8 sm:px-6 lg:border-l lg:first:border-l-0 lg:first:pl-0">
@@ -136,16 +128,18 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </section>
 
         </Container>
-        <section className="bg-white" aria-label={l === "de" ? "Sechs Formen" : "Six shapes"}>
-          <Image
-            src={studio.heroLoose.src}
-            alt={l === "de" ? "Sechs lose Diamanten" : "Six loose diamonds"}
-            width={studio.heroLoose.width}
-            height={studio.heroLoose.height}
-            sizes="100vw"
-            loading="eager"
-            className="h-auto w-full"
-          />
+        <section className="bg-paper py-10 md:py-14" aria-label={l === "de" ? "Sechs Formen" : "Six shapes"}>
+          <div className="flex justify-center px-5">
+            <StudioPhoto
+              src={realPhotos.twoRoundsOnBark.src}
+              width={realPhotos.twoRoundsOnBark.width}
+              height={realPhotos.twoRoundsOnBark.height}
+              alt={t.photos.shapesBand}
+              sizes="(min-width: 768px) 360px, 90vw"
+              eager
+              className="h-auto w-full max-w-[360px]"
+            />
+          </div>
         </section>
         <Container>
         <section className="py-10 md:py-24">

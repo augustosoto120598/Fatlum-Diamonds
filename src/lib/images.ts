@@ -34,6 +34,13 @@ export const studio = {
   jewelry: { src: "/images/houses/jewelry.webp", width: 1280, height: 720 },
 } as const;
 
+/** Pexels photography — see public/images/real/ATTRIBUTION.md */
+export const realPhotos = {
+  twoRoundsOnBark: { src: "/images/real/chosen-two-rounds-on-bark.webp", width: 620, height: 349 },
+  threeStonesRoughCut: { src: "/images/real/chosen-three-stones-rough-and-cut.webp", width: 1026, height: 526 },
+  tweezersEmerald: { src: "/images/real/chosen-tweezers-emerald-cut.webp", width: 523, height: 421 },
+} as const;
+
 export function mediaFor(stone: { slug: string; shape: Shape }): string {
   return productImage[stone.slug] ?? shapeImage[stone.shape];
 }
