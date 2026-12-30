@@ -10,7 +10,7 @@ import { topicCards } from "@/lib/content";
 import { formatCarat } from "@/lib/format";
 import { dict, isLocale, labLabel, shapeLabel, type Locale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
-import { ADDRESS, FAMILY, siteUrl } from "@/lib/site";
+import { ADDRESS, FAMILY, LEGAL_NAME, siteUrl } from "@/lib/site";
 import { getCatalog } from "@/lib/stones";
 import { SHAPES, type Shape, type Stone } from "@/lib/types";
 
@@ -57,7 +57,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             addressLocality: ADDRESS.city,
             addressCountry: "DE",
           },
-          parentOrganization: { "@type": "Organization", name: "Fatlum" },
+          parentOrganization: { "@type": "Organization", name: LEGAL_NAME, legalName: LEGAL_NAME },
         }}
       />
       <HomeHero locale={l} copy={t.hero} />

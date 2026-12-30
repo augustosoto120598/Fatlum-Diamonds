@@ -3,6 +3,7 @@ import { Resend } from "resend";
 import { getCatalog, supabaseEnv } from "@/lib/stones";
 import type { Locale } from "@/lib/i18n";
 import type { Stone } from "@/lib/types";
+import { ADDRESS, LEGAL_NAME } from "@/lib/site";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -133,8 +134,8 @@ async function notify(input: {
   const wrap = (body: string) => `<div style="font-family:Georgia,serif;color:#1c1b19;max-width:640px;background:#f6f4f0;padding:32px"><p style="letter-spacing:0.28em;font-size:13px;margin:0 0 24px">FATLUM DIAMONDS</p>${body}</div>`;
   const internal = wrap(`<h1 style="font-weight:500;font-size:28px">${esc(kindLabel)} ${esc(input.ref)}</h1><table style="font-family:Arial,sans-serif;font-size:14px;border-collapse:collapse">${fields}</table>${input.message ? `<p style="font-family:Arial,sans-serif;font-size:14px">${esc(input.message).replace(/\n/g, "<br>")}</p>` : ""}${list ? `<ul style="font-family:Arial,sans-serif;font-size:14px">${list}</ul>` : "<p style=\"font-family:Arial,sans-serif;font-size:14px\">Kein einzelner Stein.</p>"}<p style="font-family:Arial,sans-serif;font-size:12px;color:#5c564e">Preis auf Anfrage. Bitte persönlich antworten.</p>`);
   const confirm = input.locale === "en"
-    ? wrap(`<h1 style="font-weight:500;font-size:28px">We have your enquiry</h1><p style="font-family:Arial,sans-serif;font-size:15px">Dear ${esc(input.name)},</p><p style="font-family:Arial,sans-serif;font-size:15px">thank you. Your reference is ${esc(input.ref)}. We will reply in person. Nothing has been charged.</p>${list ? `<ul style="font-family:Arial,sans-serif;font-size:14px">${list}</ul>` : ""}<p style="font-family:Arial,sans-serif;font-size:13px;color:#5c564e">Fatlum Diamonds · Maximilianstraße 2 · 80539 Munich</p>`)
-    : wrap(`<h1 style="font-weight:500;font-size:28px">Ihre Anfrage ist eingegangen</h1><p style="font-family:Arial,sans-serif;font-size:15px">Guten Tag ${esc(input.name)},</p><p style="font-family:Arial,sans-serif;font-size:15px">vielen Dank. Ihre Referenz ist ${esc(input.ref)}. Wir antworten persönlich. Es wurde nichts berechnet.</p>${list ? `<ul style="font-family:Arial,sans-serif;font-size:14px">${list}</ul>` : ""}<p style="font-family:Arial,sans-serif;font-size:13px;color:#5c564e">Fatlum Diamonds · Maximilianstraße 2 · 80539 München</p>`);
+    ? wrap(`<h1 style="font-weight:500;font-size:28px">We have your enquiry</h1><p style="font-family:Arial,sans-serif;font-size:15px">Dear ${esc(input.name)},</p><p style="font-family:Arial,sans-serif;font-size:15px">thank you. Your reference is ${esc(input.ref)}. We will reply in person. Nothing has been charged.</p>${list ? `<ul style="font-family:Arial,sans-serif;font-size:14px">${list}</ul>` : ""}<p style="font-family:Arial,sans-serif;font-size:13px;color:#5c564e">${esc(LEGAL_NAME)} · ${esc(ADDRESS.street)} · ${esc(ADDRESS.postal)} Munich</p>`)
+    : wrap(`<h1 style="font-weight:500;font-size:28px">Ihre Anfrage ist eingegangen</h1><p style="font-family:Arial,sans-serif;font-size:15px">Guten Tag ${esc(input.name)},</p><p style="font-family:Arial,sans-serif;font-size:15px">vielen Dank. Ihre Referenz ist ${esc(input.ref)}. Wir antworten persönlich. Es wurde nichts berechnet.</p>${list ? `<ul style="font-family:Arial,sans-serif;font-size:14px">${list}</ul>` : ""}<p style="font-family:Arial,sans-serif;font-size:13px;color:#5c564e">${esc(LEGAL_NAME)} · ${esc(ADDRESS.street)} · ${esc(ADDRESS.postal)} ${esc(ADDRESS.city)}</p>`);
   const shop = await resend.emails.send(
     {
       from,

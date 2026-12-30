@@ -6,7 +6,7 @@ import { BrandEmblem, BrandLockup } from "./brand";
 import { CompareBar } from "./compare-view";
 import { useCart } from "./providers";
 import { dict, type Locale } from "@/lib/i18n";
-import { ADDRESS, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, FAMILY } from "@/lib/site";
+import { ADDRESS, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_HREF, FAMILY, LEGAL_NAME } from "@/lib/site";
 
 function swapLocale(pathname: string, next: Locale) {
   const parts = pathname.split("/");
@@ -208,7 +208,7 @@ export function Footer({ l }: { l: Locale }) {
         <div>
           <h2 className="text-[11px] uppercase tracking-[0.2em] text-muted">{t.footer.contact}</h2>
           <address className="mt-3 text-sm not-italic leading-relaxed">
-            <p>Fatlum<br />{ADDRESS.street}<br />{ADDRESS.postal} {ADDRESS.city}</p>
+            <p>{LEGAL_NAME}<br />{ADDRESS.street}<br />{ADDRESS.postal} {ADDRESS.city}</p>
             <p className="mt-3"><a className={link} href={CONTACT_PHONE_HREF}>{CONTACT_PHONE}</a></p>
             <p><a className={link} href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
           </address>

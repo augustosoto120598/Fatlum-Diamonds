@@ -1,3 +1,5 @@
+import { LEGAL_NAME } from "./site";
+
 export const locales = ["de", "en"] as const;
 export type Locale = (typeof locales)[number];
 export const isLocale = (l: string): l is Locale => (locales as readonly string[]).includes(l);
@@ -172,7 +174,7 @@ const de = {
     phone: "Telefon",
     company: "Firma, optional",
     message: "Nachricht, optional",
-    consent: "Ich willige ein, dass Fatlum meine Angaben speichert und mich zur Bearbeitung dieser Anfrage kontaktiert.",
+    consent: `Ich willige ein, dass ${LEGAL_NAME} meine Angaben speichert und mich zur Bearbeitung dieser Anfrage kontaktiert.`,
     submit: "Unverbindlich anfragen",
     reserveSubmit: "Unverbindlich reservieren",
     sending: "Wird gesendet",
@@ -420,7 +422,7 @@ const en: Dict = {
     phone: "Phone",
     company: "Company, optional",
     message: "Message, optional",
-    consent: "I agree that Fatlum stores these details and contacts me to handle this request.",
+    consent: `I agree that ${LEGAL_NAME} stores these details and contacts me to handle this request.`,
     submit: "Send a non-binding request",
     reserveSubmit: "Reserve, without obligation",
     sending: "Sending",
